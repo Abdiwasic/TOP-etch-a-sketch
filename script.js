@@ -16,7 +16,7 @@ function createCells(gridSize) {
     containerDiv.appendChild(cell);
 
     cell.addEventListener("mouseenter", (e) => {
-      cell.style.backgroundColor = "orange";
+      cell.style.backgroundColor = `rgb(${randomRGBColor()}, ${randomRGBColor()}, ${randomRGBColor()})`;
     });
   }
 }
@@ -31,3 +31,7 @@ btn.addEventListener("click", (e) => {
   containerDiv.innerHTML = "";
   createCells(userInput);
 });
+
+function randomRGBColor() {
+  return Math.floor(Math.random() * 256);
+}
